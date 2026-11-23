@@ -1,0 +1,278 @@
+{
+  "data": {
+    "trip": {
+      "tripPatterns": [
+        {
+          "duration": 1751,
+          "expectedStartTime": "2026-11-24T07:36:19+01:00",
+          "expectedEndTime": "2026-11-24T08:05:30+01:00",
+          "legs": [
+            {
+              "mode": "foot",
+              "line": null,
+              "fromPlace": {
+                "name": "Asker stasjon"
+              },
+              "toPlace": {
+                "name": "Asker stasjon"
+              },
+              "aimedStartTime": "2026-11-24T07:36:19+01:00",
+              "expectedStartTime": "2026-11-24T07:36:19+01:00"
+            },
+            {
+              "mode": "rail",
+              "line": {
+                "publicCode": "R14"
+              },
+              "fromPlace": {
+                "name": "Asker stasjon"
+              },
+              "toPlace": {
+                "name": "Oslo S"
+              },
+              "aimedStartTime": "2026-11-24T07:39:00+01:00",
+              "expectedStartTime": "2026-11-24T07:39:00+01:00"
+            },
+            {
+              "mode": "foot",
+              "line": null,
+              "fromPlace": {
+                "name": "Oslo S"
+              },
+              "toPlace": {
+                "name": "Oslo S"
+              },
+              "aimedStartTime": "2026-11-24T08:01:00+01:00",
+              "expectedStartTime": "2026-11-24T08:01:00+01:00"
+            }
+          ]
+        },
+        {
+          "duration": 1752,
+          "expectedStartTime": "2026-11-24T07:40:18+01:00",
+          "expectedEndTime": "2026-11-24T08:09:30+01:00",
+          "legs": [
+            {
+              "mode": "foot",
+              "line": null,
+              "fromPlace": {
+                "name": "Asker stasjon"
+              },
+              "toPlace": {
+                "name": "Asker stasjon"
+              },
+              "aimedStartTime": "2026-11-24T07:40:18+01:00",
+              "expectedStartTime": "2026-11-24T07:40:18+01:00"
+            },
+            {
+              "mode": "rail",
+              "line": {
+                "publicCode": "R12"
+              },
+              "fromPlace": {
+                "name": "Asker stasjon"
+              },
+              "toPlace": {
+                "name": "Oslo S"
+              },
+              "aimedStartTime": "2026-11-24T07:43:00+01:00",
+              "expectedStartTime": "2026-11-24T07:43:00+01:00"
+            },
+            {
+              "mode": "foot",
+              "line": null,
+              "fromPlace": {
+                "name": "Oslo S"
+              },
+              "toPlace": {
+                "name": "Oslo S"
+              },
+              "aimedStartTime": "2026-11-24T08:05:00+01:00",
+              "expectedStartTime": "2026-11-24T08:05:00+01:00"
+            }
+          ]
+        },
+        {
+          "duration": 1752,
+          "expectedStartTime": "2026-11-24T07:46:18+01:00",
+          "expectedEndTime": "2026-11-24T08:15:30+01:00",
+          "legs": [
+            {
+              "mode": "foot",
+              "line": null,
+              "fromPlace": {
+                "name": "Asker stasjon"
+              },
+              "toPlace": {
+                "name": "Asker stasjon"
+              },
+              "aimedStartTime": "2026-11-24T07:46:18+01:00",
+              "expectedStartTime": "2026-11-24T07:46:18+01:00"
+            },
+            {
+              "mode": "rail",
+              "line": {
+                "publicCode": "R13"
+              },
+              "fromPlace": {
+                "name": "Asker stasjon"
+              },
+              "toPlace": {
+                "name": "Oslo S"
+              },
+              "aimedStartTime": "2026-11-24T07:49:00+01:00",
+              "expectedStartTime": "2026-11-24T07:49:00+01:00"
+            },
+            {
+              "mode": "foot",
+              "line": null,
+              "fromPlace": {
+                "name": "Oslo S"
+              },
+              "toPlace": {
+                "name": "Oslo S"
+              },
+              "aimedStartTime": "2026-11-24T08:11:00+01:00",
+              "expectedStartTime": "2026-11-24T08:11:00+01:00"
+            }
+          ]
+        },
+        {
+          "duration": 1752,
+          "expectedStartTime": "2026-11-24T07:56:18+01:00",
+          "expectedEndTime": "2026-11-24T08:25:30+01:00",
+          "legs": [
+            {
+              "mode": "foot",
+              "line": null,
+              "fromPlace": {
+                "name": "Asker stasjon"
+              },
+              "toPlace": {
+                "name": "Asker stasjon"
+              },
+              "aimedStartTime": "2026-11-24T07:56:18+01:00",
+              "expectedStartTime": "2026-11-24T07:56:18+01:00"
+            },
+            {
+              "mode": "rail",
+              "line": {
+                "publicCode": "RE11"
+              },
+              "fromPlace": {
+                "name": "Asker stasjon"
+              },
+              "toPlace": {
+                "name": "Oslo S"
+              },
+              "aimedStartTime": "2026-11-24T07:59:00+01:00",
+              "expectedStartTime": "2026-11-24T07:59:00+01:00"
+            },
+            {
+              "mode": "foot",
+              "line": null,
+              "fromPlace": {
+                "name": "Oslo S"
+              },
+              "toPlace": {
+                "name": "Oslo S"
+              },
+              "aimedStartTime": "2026-11-24T08:21:00+01:00",
+              "expectedStartTime": "2026-11-24T08:21:00+01:00"
+            }
+          ]
+        },
+        {
+          "duration": 1752,
+          "expectedStartTime": "2026-11-24T08:06:18+01:00",
+          "expectedEndTime": "2026-11-24T08:35:30+01:00",
+          "legs": [
+            {
+              "mode": "foot",
+              "line": null,
+              "fromPlace": {
+                "name": "Asker stasjon"
+              },
+              "toPlace": {
+                "name": "Asker stasjon"
+              },
+              "aimedStartTime": "2026-11-24T08:06:18+01:00",
+              "expectedStartTime": "2026-11-24T08:06:18+01:00"
+            },
+            {
+              "mode": "rail",
+              "line": {
+                "publicCode": "RE10"
+              },
+              "fromPlace": {
+                "name": "Asker stasjon"
+              },
+              "toPlace": {
+                "name": "Oslo S"
+              },
+              "aimedStartTime": "2026-11-24T08:09:00+01:00",
+              "expectedStartTime": "2026-11-24T08:09:00+01:00"
+            },
+            {
+              "mode": "foot",
+              "line": null,
+              "fromPlace": {
+                "name": "Oslo S"
+              },
+              "toPlace": {
+                "name": "Oslo S"
+              },
+              "aimedStartTime": "2026-11-24T08:31:00+01:00",
+              "expectedStartTime": "2026-11-24T08:31:00+01:00"
+            }
+          ]
+        },
+        {
+          "duration": 2556,
+          "expectedStartTime": "2026-11-24T08:01:05+01:00",
+          "expectedEndTime": "2026-11-24T08:43:41+01:00",
+          "legs": [
+            {
+              "mode": "foot",
+              "line": null,
+              "fromPlace": {
+                "name": "Asker stasjon"
+              },
+              "toPlace": {
+                "name": "Asker stasjon"
+              },
+              "aimedStartTime": "2026-11-24T08:01:05+01:00",
+              "expectedStartTime": "2026-11-24T08:01:05+01:00"
+            },
+            {
+              "mode": "rail",
+              "line": {
+                "publicCode": "L1"
+              },
+              "fromPlace": {
+                "name": "Asker stasjon"
+              },
+              "toPlace": {
+                "name": "Oslo S"
+              },
+              "aimedStartTime": "2026-11-24T08:04:00+01:00",
+              "expectedStartTime": "2026-11-24T08:04:00+01:00"
+            },
+            {
+              "mode": "foot",
+              "line": null,
+              "fromPlace": {
+                "name": "Oslo S"
+              },
+              "toPlace": {
+                "name": "Oslo S"
+              },
+              "aimedStartTime": "2026-11-24T08:39:00+01:00",
+              "expectedStartTime": "2026-11-24T08:39:00+01:00"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
