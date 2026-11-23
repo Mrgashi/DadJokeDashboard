@@ -27,7 +27,6 @@ qt_add_qml_module(appPendlerDashboard
         src/api/apiclient.cpp
     RESOURCES
         tests/data/strompriser.json
-        tests/data/enTurFraTil.json
 )
 
 # The generated QML type registration includes headers by file name only

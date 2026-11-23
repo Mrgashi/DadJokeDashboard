@@ -7,7 +7,7 @@
 #include <QVariant>
 #include <QtQml/qqmlregistration.h>
 
-class QNetworkReply;
+#include <functional>
 
 class ApiClient : public QObject {
     Q_OBJECT
@@ -16,19 +16,16 @@ class ApiClient : public QObject {
 public:
     explicit ApiClient(QObject *parent = nullptr);
 
-    Q_INVOKABLE void get(const QUrl &url);
-    Q_INVOKABLE void postGraphQL(const QUrl &url, const QString &query);
-
-    // Entur journey planner: trips between two NSR:StopPlace ids
-    Q_INVOKABLE void fetchTrips(const QString &fromPlace, const QString &toPlace, int count = 5);
+    // Dagens strømpris fra hvakosterstrommen.no for prisområde NO1–NO5
+    Q_INVOKABLE void fetchPrices(const QString &area = QStringLiteral("NO1"));
 
 signals:
-    void finished(const QUrl &url, const QVariant &json);
-    void tripsReceived(const QVariantList &tripPatterns);
-    void errorOccurred(const QUrl &url, const QString &message);
+    void pricesReceived(const QVariantList &prices);
+    void errorOccurred(const QString &message);
 
 private:
-    void handleReply(QNetworkReply *reply, const QUrl &url);
+    // Asynkron GET: parser JSON og kaller onJson, eller sender errorOccurred
+    void getJson(const QUrl &url, std::function<void(const QVariant &)> onJson);
 
     QNetworkAccessManager m_manager;
 };

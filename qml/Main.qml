@@ -24,14 +24,14 @@ ApplicationWindow {
 
     ApiClient {
         id: api
-        onTripsReceived: (tripPatterns) => {
-            tripList.model = tripPatterns
+        onPricesReceived: (prices) => {
+            priceList.model = prices
             statusLabel.text = ""
         }
-        onErrorOccurred: (url, message) => statusLabel.text = qsTr("Feil: ") + message
+        onErrorOccurred: (message) => statusLabel.text = qsTr("Feil: ") + message
     }
 
-    Component.onCompleted: api.fetchTrips("NSR:StopPlace:59616", "NSR:StopPlace:59872", 5)
+    Component.onCompleted: api.fetchPrices("NO1")
 
     GridLayout {
         id: grid
@@ -51,7 +51,7 @@ ApplicationWindow {
                 Layout.alignment: Qt.AlignHCenter | Qt.AlignTop
 
                 Label {
-                    text: qsTr("Asker stasjon \u2192 Oslo S")
+                    text: qsTr("Strømpris i dag (NO1)")
                     color: window.lightMode ? window.dark : window.light
                     font.pixelSize: 20
                     font.bold: true
@@ -59,7 +59,7 @@ ApplicationWindow {
                 }
 
                 ListView {
-                    id: tripList
+                    id: priceList
                     clip: true
                     spacing: 8
                     Layout.fillWidth: true
@@ -71,22 +71,15 @@ ApplicationWindow {
                         required property var modelData
                         width: ListView.view.width
                         color: window.lightMode ? window.dark : window.light
-                        text: {
-                            const lines = modelData.legs
-                                .filter(leg => leg.line)
-                                .map(leg => leg.line.publicCode)
-                                .join(", ")
-                            return window.clock(modelData.expectedStartTime) + " \u2192 "
-                                 + window.clock(modelData.expectedEndTime)
-                                 + "  (" + Math.round(modelData.duration / 60) + " min)  " + lines
-                        }
+                        text: window.clock(modelData.time_start) + "  "
+                              + modelData.NOK_per_kWh.toFixed(2) + " kr/kWh"
                     }
                 }
 
                 Label {
                     id: statusLabel
                     color: window.lightMode ? window.dark : window.light
-                    text: qsTr("Henter avganger\u2026")
+                    text: qsTr("Henter strømpris\u2026")
                     visible: text !== ""
                     Layout.margins: 16
                 }
