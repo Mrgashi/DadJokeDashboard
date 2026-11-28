@@ -1,33 +1,34 @@
 #ifndef APICLIENT_H
 #define APICLIENT_H
 
-#include <QObject>
+#include <QJsonDocument>
 #include <QNetworkAccessManager>
+#include <QObject>
 #include <QUrl>
-#include <QVariant>
-#include <QtQml/qqmlregistration.h>
 
-#include <functional>
+class QNetworkReply;
 
+// Generell HTTP-klient: eier QNetworkAccessManager, sender GET og
+// gjør nettverks-, HTTP- og JSON-feil om til en melding brukeren forstår.
 class ApiClient : public QObject {
     Q_OBJECT
-    QML_ELEMENT
 
 public:
     explicit ApiClient(QObject *parent = nullptr);
 
-    // Dagens strømpris fra hvakosterstrommen.no for prisområde NO1–NO5
-    Q_INVOKABLE void fetchPrices(const QString &area = QStringLiteral("NO1"));
+    void get(const QUrl &url);
+    bool busy() const { return m_reply != nullptr; }
 
 signals:
-    void pricesReceived(const QVariantList &prices);
-    void errorOccurred(const QString &message);
+    void finished(const QJsonDocument &doc);
+    void failed(const QString &message);
+    void busyChanged();
 
 private:
-    // Asynkron GET: parser JSON og kaller onJson, eller sender errorOccurred
-    void getJson(const QUrl &url, std::function<void(const QVariant &)> onJson);
+    void onFinished();
 
-    QNetworkAccessManager m_manager;
+    QNetworkAccessManager m_nam;       // én manager, gjenbrukes
+    QNetworkReply *m_reply = nullptr;  // forespørselen som kjører nå
 };
 
 #endif // APICLIENT_H

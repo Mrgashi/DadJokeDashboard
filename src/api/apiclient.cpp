@@ -1,45 +1,48 @@
 #include "apiclient.h"
 
-#include <QDate>
-#include <QJsonDocument>
+#include <QJsonParseError>
 #include <QNetworkReply>
 #include <QNetworkRequest>
 
 ApiClient::ApiClient(QObject *parent)
-    : QObject(parent)
-{}
+    : QObject(parent) {}
 
-void ApiClient::getJson(const QUrl &url, std::function<void(const QVariant &)> onJson) {
-    QNetworkReply *reply = m_manager.get(QNetworkRequest(url));
+void ApiClient::get(const QUrl &url) {
+    if (m_reply)                       // én forespørsel om gangen
+        return;
 
-    connect(reply, &QNetworkReply::finished, this, [this, reply, onJson]() {
-        reply->deleteLater();
-        if (reply->error() != QNetworkReply::NoError) {
-            emit errorOccurred(reply->errorString());
-            return;
-        }
+    QNetworkRequest req(url);
+    req.setRawHeader("Accept", "application/json");
+    req.setHeader(QNetworkRequest::UserAgentHeader, QStringLiteral("testing_school_project"));
+    req.setTransferTimeout(10000);     // avbryt etter 10 sekunder
 
-        QJsonParseError parseError;
-        const QJsonDocument doc = QJsonDocument::fromJson(reply->readAll(), &parseError);
-        if (parseError.error != QJsonParseError::NoError) {
-            emit errorOccurred(tr("Ugyldig JSON: %1").arg(parseError.errorString()));
-            return;
-        }
-
-        onJson(doc.toVariant());
-    });
+    m_reply = m_nam.get(req);
+    emit busyChanged();
+    connect(m_reply, &QNetworkReply::finished, this, &ApiClient::onFinished);
 }
 
-void ApiClient::fetchPrices(const QString &area) {
-    // Eksempel: https://www.hvakosterstrommen.no/api/v1/prices/2026/11-23_NO1.json
-    const QUrl url(QStringLiteral("https://www.hvakosterstrommen.no/api/v1/prices/%1_%2.json")
-                       .arg(QDate::currentDate().toString(QStringLiteral("yyyy/MM-dd")), area));
+void ApiClient::onFinished() {
+    QNetworkReply *reply = m_reply;
+    m_reply = nullptr;
+    reply->deleteLater();              // aldri delete direkte i en slot
+    emit busyChanged();
 
-    getJson(url, [this](const QVariant &json) {
-        const QVariantList prices = json.toList();
-        if (prices.isEmpty())
-            emit errorOccurred(tr("Ingen priser for valgt dag"));
-        else
-            emit pricesReceived(prices);
-    });
+    const int status = reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
+    if (status == 429) {
+        emit failed(tr("For mange forespørsler. Prøv igjen om litt."));
+        return;
+    }
+
+    if (reply->error() != QNetworkReply::NoError) {
+        emit failed(tr("Fikk ikke kontakt med tjenesten: %1").arg(reply->errorString()));
+        return;
+    }
+
+    QJsonParseError err;
+    const QJsonDocument doc = QJsonDocument::fromJson(reply->readAll(), &err);
+    if (err.error != QJsonParseError::NoError) {
+        emit failed(tr("Tjenesten svarte med data appen ikke forstår."));
+        return;
+    }
+    emit finished(doc);
 }
