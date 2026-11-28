@@ -19,7 +19,10 @@ void JokeService::fetchRandom() {
     if (m_api.busy())
         return;
     m_pending = Request::Random;
-    m_api.get(QUrl(QStringLiteral("https://icanhazdadjoke.com/")));
+    // https://httpbin.org/status/429
+    //https://httpbin.org/html
+    //"https://icanhazdadjoke.com/"
+    m_api.get(QUrl(QStringLiteral("https://httpbin.org/status/429")));
 }
 
 void JokeService::search(const QString &term, int page, int limit) {
