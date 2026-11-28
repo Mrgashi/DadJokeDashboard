@@ -22,7 +22,7 @@ void JokeService::fetchRandom() {
     // https://httpbin.org/status/429
     //https://httpbin.org/html
     //"https://icanhazdadjoke.com/"
-    m_api.get(QUrl(QStringLiteral("https://httpbin.org/status/429")));
+    m_api.get(QUrl(QStringLiteral("https://icanhazdadjoke.com/")));
 }
 
 void JokeService::search(const QString &term, int page, int limit) {
