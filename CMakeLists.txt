@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.16)
 
-project(PendlerDashboard VERSION 0.1 LANGUAGES CXX)
+project(DadJokeDashboard VERSION 0.1 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -15,12 +15,12 @@ if (EXISTS "${CMAKE_CURRENT_LIST_DIR}/importedcontent/CMakeLists.txt")
     add_subdirectory(${CMAKE_CURRENT_LIST_DIR}/importedcontent)
 endif()
 
-qt_add_executable(appPendlerDashboard
+qt_add_executable(appDadJokeDashboard
     src/main.cpp
 )
 
-qt_add_qml_module(appPendlerDashboard
-    URI PendlerDashboard
+qt_add_qml_module(appDadJokeDashboard
+    URI DadJokeDashboard
     QML_FILES
         qml/Main.qml
 	qml/AppButton.qml
@@ -35,30 +35,31 @@ qt_add_qml_module(appPendlerDashboard
         src/api/jokeservice.cpp
         src/core/jokecontroller.h
         src/core/jokecontroller.cpp
-        SOURCES jokemodel.h jokemodel.cpp
+        src/core/jokemodel.h
+        src/core/jokemodel.cpp
 
 )
 
 # The generated QML type registration includes headers by file name only
-target_include_directories(appPendlerDashboard PRIVATE src/api src/core)
+target_include_directories(appDadJokeDashboard PRIVATE src/api src/core)
 
 # Qt for iOS sets MACOSX_BUNDLE_GUI_IDENTIFIER automatically since Qt 6.1.
 # If you are developing for iOS or macOS you should consider setting an
 # explicit, fixed bundle identifier manually though.
-set_target_properties(appPendlerDashboard PROPERTIES
-#    MACOSX_BUNDLE_GUI_IDENTIFIER com.example.appPendlerDashboard
+set_target_properties(appDadJokeDashboard PROPERTIES
+#    MACOSX_BUNDLE_GUI_IDENTIFIER com.example.appDadJokeDashboard
     MACOSX_BUNDLE_BUNDLE_VERSION ${PROJECT_VERSION}
     MACOSX_BUNDLE_SHORT_VERSION_STRING ${PROJECT_VERSION_MAJOR}.${PROJECT_VERSION_MINOR}
     MACOSX_BUNDLE TRUE
     WIN32_EXECUTABLE TRUE
 )
 
-target_link_libraries(appPendlerDashboard
+target_link_libraries(appDadJokeDashboard
     PRIVATE Qt6::Quick Qt6::Network
 )
 
 include(GNUInstallDirs)
-install(TARGETS appPendlerDashboard
+install(TARGETS appDadJokeDashboard
     BUNDLE DESTINATION .
     LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
     RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}

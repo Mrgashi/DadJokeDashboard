@@ -6,5 +6,5 @@
 | 4 | Mislykket nettverkskall | Rød melding «Fikk ikke kontakt med tjenesten: …», ingen krasj; knappen virker igjen etterpå | Bestått ![Diagram](./images/test4.png) |
 | 5 | Ugyldige eller manglende data | Meldingen «Tjenesten svarte med data appen ikke forstår.»; vitsen uten tekst hoppes over; ingen krasj | Bestått ![Diagram](./images/test5.png) |
 | 6 | Tomt datasett |  «Ingen vitser funnet for «awdawdadawda»» | Bestått![Diagram](./images/test6.png)|
-| 7 | Gjentatte kall | Bare ett kall sendes; knappen er av mens appen laster | Best[tt]|
+| 7 | Gjentatte kall | Bare ett kall sendes; knappen er av mens appen laster | Bestått|
 | 8 | API-begrensning |  Meldingen «For mange forespørsler» | Bestått ![Diagram](./images/test8.png)|
