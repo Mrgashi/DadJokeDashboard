@@ -106,7 +106,7 @@ De dekker henting og visning, oppdatering, interaksjonene, nettverksfeil, ugyldi
 
 
 ## Arkitektur
-![Arkitektur](arkitektur/Arkitektur.png)
+![Arkitektur](arkitektur/Arkitektur2.png)
 
 ![Dataflyt for et søk](arkitektur/sekvensdiagra.png)
 
