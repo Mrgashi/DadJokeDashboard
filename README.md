@@ -4,7 +4,6 @@ En Qt 6 / QML-app som henter dad jokes fra [icanhazdadjoke.com](https://icanhazd
 Du kan få en tilfeldig vits eller søke etter vitser. Søket kan sorteres, deles i sider og vise detaljer om hver vits.
 All nettverkskode og JSON-tolkning ligger i C++. QML viser bare dataene.
 
-![Søk-fanen](testdocs/images/test3.png)
 
 ## Funksjoner
 
