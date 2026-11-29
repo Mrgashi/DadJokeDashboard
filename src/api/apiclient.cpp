@@ -14,7 +14,7 @@ void ApiClient::get(const QUrl &url) {
     QNetworkRequest req(url);
     req.setRawHeader("Accept", "application/json");
     req.setHeader(QNetworkRequest::UserAgentHeader, QStringLiteral("testing_school_project"));
-    req.setTransferTimeout(10000);     // avbryt etter 10 sekunder
+    req.setTransferTimeout(10000);     // avbryt etter 10 sek
 
     m_reply = m_nam.get(req);
     emit busyChanged();
@@ -24,7 +24,7 @@ void ApiClient::get(const QUrl &url) {
 void ApiClient::onFinished() {
     QNetworkReply *reply = m_reply;
     m_reply = nullptr;
-    reply->deleteLater();              // aldri delete direkte i en slot
+    reply->deleteLater();
     emit busyChanged();
 
     const int status = reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
